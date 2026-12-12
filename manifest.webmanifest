@@ -1,2 +1,2 @@
-{"name":"Minha Central","short_name":"Central","start_url":"./","display":"standalone","background_color":"#0a0b0d","theme_color":"#0a0b0d",
- "icons":[{"src":"icone.png","sizes":"512x512","type":"image/png"}]}
+{"name":"Minha Central","short_name":"Minha Central","start_url":"./","display":"standalone","background_color":"#0a0b0d","theme_color":"#0a0b0d",
+ "icons":[{"src":"icone-pc.png","sizes":"512x512","type":"image/png"}]}
