@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src https://api.github.com; img-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src https://api.github.com; img-src 'self' data: https:; frame-src 'self'; manifest-src 'self'">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0a0b0d">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,6 +16,10 @@ button{margin-top:10px;width:100%;padding:13px;border-radius:10px;border:0;backg
 button.leve{background:#1c1f25;color:#e9eaec;font-weight:400}.fraco{color:#8b919b;font-size:13px}
 #barra{display:flex;justify-content:space-between;gap:8px;padding:10px 14px;color:#8b919b;font-size:12.5px;position:sticky;top:0;background:#0a0b0d}
 #barra a{color:#ffb000}#recado{color:#ff8a80;min-height:20px;margin-top:10px}[hidden]{display:none!important}
+#painel iframe{display:block;width:100%;border:0;height:calc(100vh - 96px);height:calc(100dvh - 96px)}
+#abas{position:fixed;left:0;right:0;bottom:0;display:flex;overflow-x:auto;background:#12141a;border-top:1px solid #23262c;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+#abas a{flex:none;padding:8px 12px;margin:0 2px;border-radius:9px;color:#e9eaec;text-decoration:none;font-size:14px;white-space:nowrap}
+#abas a.on{background:#ffb000;color:#111;font-weight:700}
 </style></head><body>
 <div id="entrar" hidden>
   <h2 style="color:#ffb000">Minha Central</h2>
@@ -31,5 +35,6 @@ button.leve{background:#1c1f25;color:#e9eaec;font-weight:400}.fraco{color:#8b919
 </div>
 <div id="barra" hidden><span id="idade"></span><span><a href="#" id="atualizar">atualizar</a> · <a href="#" id="sair">sair</a></span></div>
 <div id="painel"></div>
+<nav id="abas" hidden></nav>
 <script src="app.js"></script>
 </body></html>
