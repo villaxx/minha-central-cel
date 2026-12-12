@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src https://api.github.com; img-src 'self' data: https:; frame-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src https://api.github.com https://ntfy.sh; img-src 'self' data: https:; frame-src 'self'; manifest-src 'self'">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0a0b0d">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -20,6 +20,13 @@ button.leve{background:#1c1f25;color:#e9eaec;font-weight:400}.fraco{color:#8b919
 #abas{position:fixed;left:0;right:0;bottom:0;display:flex;overflow-x:auto;background:#12141a;border-top:1px solid #23262c;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 #abas a{flex:none;padding:8px 12px;margin:0 2px;border-radius:9px;color:#e9eaec;text-decoration:none;font-size:14px;white-space:nowrap}
 #abas a.on{background:#ffb000;color:#111;font-weight:700}
+#botoes{padding:0 12px 8px}#botoes button,#botoes .botao{margin:0;text-align:center}
+#sim{max-width:520px;margin:auto;padding:4px 12px 90px}#sim h3{color:#ffb000;font-size:13px;letter-spacing:.5px;margin:18px 0 6px}
+.cartao{background:#16181d;border-radius:12px;padding:12px;margin-bottom:8px}.grande{font-size:28px;font-weight:700}
+.linha{display:flex;justify-content:space-between;gap:8px}.sobe{color:#2ecc71}.desce{color:#ff5252}
+#sim input{width:100%;box-sizing:border-box;margin-top:8px;padding:12px;border-radius:10px;border:1px solid #333a45;background:#0f1115;color:#e9eaec;font-size:16px}
+#sim .par{display:flex;gap:8px}#sim .par button{background:#1c1f25;color:#e9eaec}
+#recado2{min-height:20px;margin:8px 0;color:#ffb000}
 </style></head><body>
 <div id="entrar" hidden>
   <h2 style="color:#ffb000">Minha Central</h2>
@@ -33,8 +40,10 @@ button.leve{background:#1c1f25;color:#e9eaec;font-weight:400}.fraco{color:#8b919
   </div>
   <div id="recado"></div>
 </div>
-<div id="barra" hidden><span id="idade"></span><span><a href="#" id="avisos">ligar avisos</a> · <a href="#" id="atualizar">atualizar</a> · <a href="#" id="sair">sair</a></span></div>
+<div id="barra" hidden><span id="idade"></span><span><a href="#" id="atualizar">atualizar</a> · <a href="#" id="sair">sair</a></span></div>
+<div id="botoes" hidden><button id="ligar2">Ligar botões e avisos</button><a class="botao" id="falta" target="_blank" rel="noopener" hidden>Falta 1: toque aqui e aperte o botão VERDE</a></div>
 <div id="painel"></div>
+<div id="sim" hidden></div>
 <nav id="abas" hidden></nav>
 <script src="app.js"></script>
 </body></html>
