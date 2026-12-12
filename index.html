@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src https://api.github.com; img-src 'self'; manifest-src 'self'">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0b0d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Central">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone.png"><link rel="icon" href="icone.png">
+<title>Minha Central</title>
+<style>
+html,body{margin:0;background:#0a0b0d;color:#e9eaec;font:15px/1.45 'Segoe UI',system-ui,sans-serif}
+#entrar{max-width:360px;margin:18vh auto;padding:0 20px;text-align:center}
+input[type=password]{width:100%;box-sizing:border-box;padding:13px;border-radius:10px;border:1px solid #333a45;background:#16181d;color:#e9eaec;font-size:16px}
+button{margin-top:10px;width:100%;padding:13px;border-radius:10px;border:0;background:#ffb000;color:#111;font-weight:700;font-size:16px}
+label{display:block;margin-top:12px;color:#8b919b;font-size:13px}
+#barra{display:flex;justify-content:space-between;gap:8px;padding:10px 14px;color:#8b919b;font-size:12.5px;position:sticky;top:0;background:#0a0b0d}
+#barra a{color:#ffb000}#recado{color:#ff8a80;min-height:20px;margin-top:10px}[hidden]{display:none!important}
+</style></head><body>
+<form id="entrar" hidden>
+  <h2 style="color:#ffb000">Minha Central</h2>
+  <input id="senha" type="password" placeholder="Senha do celular" autocomplete="current-password">
+  <label><input id="lembrar" type="checkbox" checked> Lembrar neste celular</label>
+  <button>Entrar</button><div id="recado"></div>
+</form>
+<div id="barra" hidden><span id="idade"></span><span><a href="#" id="atualizar">atualizar</a> · <a href="#" id="sair">sair</a></span></div>
+<div id="painel"></div>
+<script src="app.js"></script>
+</body></html>
