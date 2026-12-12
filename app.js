@@ -9,7 +9,7 @@ function guardado(modo,acao){return new Promise((ok,erro)=>{
   p.onsuccess=()=>{const r=acao(p.result.transaction('k',modo).objectStore('k'));r.onsuccess=()=>ok(r.result);r.onerror=()=>erro(r.error)}})}
 
 async function baixar(){
-  const r=await fetch(DADOS,{cache:'no-store',headers:{Accept:'application/vnd.github.raw+json'}});
+  const r=await fetch(DADOS,{cache:'no-cache',headers:{Accept:'application/vnd.github.raw+json'}});
   if(r.status===404)return null;
   if(!r.ok)throw new Error('Não consegui baixar agora (erro '+r.status+').');
   return r.json();
@@ -24,16 +24,30 @@ async function abrir(p,d){
   const trancada=d.chaves&&d.chaves[p.id];if(!trancada)return null;
   const bruta=await crypto.subtle.decrypt({name:'RSA-OAEP'},p.privada,b64(trancada));
   const k=await crypto.subtle.importKey('raw',bruta,'AES-GCM',false,['decrypt']);
-  return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(d.iv)},k,b64(d.dados)));
+  const claro=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(d.iv)},k,b64(d.dados));
+  // vem compactado, para gastar menos internet
+  return new Response(new Blob([claro]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
 }
 
-function mostrar(pagina,d){
-  const doc=new DOMParser().parseFromString(pagina,'text/html');
-  const estilo=document.getElementById('estilo-painel')||document.head.appendChild(Object.assign(document.createElement('style'),{id:'estilo-painel'}));
-  estilo.textContent=[...doc.querySelectorAll('style')].map(s=>s.textContent).join('\n')+'\n#painel{padding:0 12px 30px;max-width:520px;margin:auto}';
-  doc.querySelectorAll('style,meta,title,script').forEach(x=>x.remove());
-  $('painel').replaceChildren(...doc.body.childNodes);
-  quando=d.quando;$('entrar').hidden=true;$('barra').hidden=false;idade();
+let abas=[],atual='Resumo',na_tela='';
+function quadro(){
+  const par_=abas.find(x=>x[0]===atual)||abas[0];atual=par_[0];
+  let f=$('painel').firstElementChild;
+  if(!f||f.tagName!=='IFRAME'){f=document.createElement('iframe');f.setAttribute('sandbox','allow-same-origin allow-popups allow-popups-to-escape-sandbox');$('painel').replaceChildren(f)}
+  if(na_tela===par_[1])return;
+  const altura=na_tela&&f.dataset.aba===atual?f.contentWindow.scrollY:0;
+  na_tela=par_[1];f.dataset.aba=atual;
+  f.onload=()=>{f.contentWindow.scrollTo(0,altura)};
+  f.srcdoc=atual==='Resumo'?par_[1].replace('<style>','<style>body{padding:12px!important}'):par_[1];
+}
+function menu(){
+  const n=$('abas');n.hidden=false;
+  n.replaceChildren(...abas.map(x=>{const b=document.createElement('a');b.href='#';b.textContent=x[0];if(x[0]===atual)b.className='on';
+    b.onclick=ev=>{ev.preventDefault();atual=x[0];menu();quadro()};return b}));
+  const m=document.createElement('a');m.href='https://www.worldmonitor.app';m.target='_blank';m.rel='noopener';m.textContent='Mundo ↗';n.appendChild(m);
+}
+function mostrar(lista,d){
+  abas=lista;quando=d.quando;$('entrar').hidden=true;$('barra').hidden=false;quadro();menu();idade();
 }
 function idade(){
   if(!quando)return;const m=Math.max(0,Math.round((Date.now()/1000-quando)/60));
@@ -46,7 +60,7 @@ async function atualizar(){
   }catch(x){$('idade').textContent=$('espera').textContent=x.message||'sem internet'}
 }
 function pedir(){
-  $('painel').replaceChildren();$('barra').hidden=true;$('entrar').hidden=false;
+  $('painel').replaceChildren();na_tela='';$('abas').hidden=true;$('barra').hidden=true;$('entrar').hidden=false;
   $('ligar').hidden=!!par;$('depois').hidden=!par;
   if(par){const corpo='APARELHO:'+par.publica;
     $('enviar').href='https://github.com/villaxx/minha-central-cel/issues/new?title=Ligar%20meu%20celular&body='+encodeURIComponent(corpo);
@@ -60,7 +74,7 @@ $('ligar').onclick=async()=>{
 $('atualizar').onclick=ev=>{ev.preventDefault();atualizar()};
 $('sair').onclick=async ev=>{ev.preventDefault();await guardado('readwrite',s=>s.delete('par'));par=null;pedir()};
 // enquanto espera o PC, olha a cada minuto; depois, a cada 2 (o GitHub limita o numero de consultas)
-let voltas=0;setInterval(()=>{voltas++;if($('painel').childElementCount?voltas%2===0:true)atualizar()},60000);
+let voltas=0;setInterval(()=>{voltas++;if(na_tela?voltas%2===0:true)atualizar()},60000);
 setInterval(idade,30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)atualizar()});
 guardado('readonly',s=>s.get('par')).then(p=>{par=p||null;if(par){pedir();atualizar()}else pedir()}).catch(()=>pedir());
