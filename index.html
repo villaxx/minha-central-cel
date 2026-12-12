@@ -11,18 +11,24 @@
 <style>
 html,body{margin:0;background:#0a0b0d;color:#e9eaec;font:15px/1.45 'Segoe UI',system-ui,sans-serif}
 #entrar{max-width:360px;margin:18vh auto;padding:0 20px;text-align:center}
-input[type=password]{width:100%;box-sizing:border-box;padding:13px;border-radius:10px;border:1px solid #333a45;background:#16181d;color:#e9eaec;font-size:16px}
 button{margin-top:10px;width:100%;padding:13px;border-radius:10px;border:0;background:#ffb000;color:#111;font-weight:700;font-size:16px}
-label{display:block;margin-top:12px;color:#8b919b;font-size:13px}
+.botao{display:block;margin-top:10px;padding:13px;border-radius:10px;background:#2ea043;color:#fff;font-weight:700;text-decoration:none}
+button.leve{background:#1c1f25;color:#e9eaec;font-weight:400}.fraco{color:#8b919b;font-size:13px}
 #barra{display:flex;justify-content:space-between;gap:8px;padding:10px 14px;color:#8b919b;font-size:12.5px;position:sticky;top:0;background:#0a0b0d}
 #barra a{color:#ffb000}#recado{color:#ff8a80;min-height:20px;margin-top:10px}[hidden]{display:none!important}
 </style></head><body>
-<form id="entrar" hidden>
+<div id="entrar" hidden>
   <h2 style="color:#ffb000">Minha Central</h2>
-  <input id="senha" type="password" placeholder="Senha do celular" autocomplete="current-password">
-  <label><input id="lembrar" type="checkbox" checked> Lembrar neste celular</label>
-  <button>Entrar</button><div id="recado"></div>
-</form>
+  <p id="passo">Ligue este celular uma vez só, sem senha.</p>
+  <button id="ligar">1. Ligar este celular</button>
+  <div id="depois" hidden>
+    <p class="fraco">Toque abaixo, entre no GitHub se pedir e aperte o botão verde <b>Submit new issue</b> / <b>Create</b>. Depois volte aqui.</p>
+    <a class="botao" id="enviar" target="_blank" rel="noopener">2. Mandar ao PC pelo GitHub</a>
+    <button id="copiar" type="button" class="leve">Não veio preenchido? Copiar o código</button>
+    <p class="fraco" id="espera">Esperando o PC responder...</p>
+  </div>
+  <div id="recado"></div>
+</div>
 <div id="barra" hidden><span id="idade"></span><span><a href="#" id="atualizar">atualizar</a> · <a href="#" id="sair">sair</a></span></div>
 <div id="painel"></div>
 <script src="app.js"></script>
