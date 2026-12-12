@@ -71,6 +71,23 @@ $('ligar').onclick=async()=>{
   try{par=await criarPar();await guardado('readwrite',s=>s.put(par,'par'));pedir()}
   catch(x){$('recado').textContent='Este navegador não deixou criar a chave: '+x.message}
 };
+// avisos de compra e venda: o celular se inscreve e manda a inscricao ao PC pelo GitHub
+const CHAVE_AVISOS="BKuUpAPRQixuN4HSO0srz34P3mq6DfhSZRY61KabzZ0gs-wtm9fhWWwyTLabhbpsRrvPFX0nNJ1uteXXB30ugWs";
+if(!('PushManager' in window))$('avisos').hidden=true;
+else if(localStorage.getItem('avisos'))$('avisos').textContent='avisos ✓';
+$('avisos').onclick=async ev=>{
+  const link=$('avisos');if(link.target==='_blank'){setTimeout(()=>{link.textContent='avisos ✓';link.removeAttribute('target');link.href='#';localStorage.setItem('avisos','1')},500);return}
+  ev.preventDefault();
+  try{
+    if(await Notification.requestPermission()!=='granted')throw new Error('Permita as notificações e toque de novo.');
+    await navigator.serviceWorker.register('sw.js');
+    const reg=await navigator.serviceWorker.ready;
+    const chave=Uint8Array.from(atob(CHAVE_AVISOS.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+    const inscricao=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:chave});
+    link.href='https://github.com/villaxx/minha-central-cel/issues/new?title=Ligar%20avisos&body='+encodeURIComponent('AVISO:'+btoa(JSON.stringify(inscricao)));
+    link.target='_blank';link.rel='noopener';link.textContent='TOQUE AQUI e aperte o botão verde';
+  }catch(x){$('idade').textContent=x.message}
+};
 $('atualizar').onclick=ev=>{ev.preventDefault();atualizar()};
 $('sair').onclick=async ev=>{ev.preventDefault();await guardado('readwrite',s=>s.delete('par'));par=null;pedir()};
 // enquanto espera o PC, olha a cada minuto; depois, a cada 2 (o GitHub limita o numero de consultas)
